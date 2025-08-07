@@ -8,14 +8,22 @@ exports.getAll = (req, res) => {
 };
 
 exports.create = (req, res) => {
-  ProductModel.create(req.body, (err, result) => {
-    if (err) return res.status(500).json({ error: 'Thêm sản phẩm thất bại' });
-    res.status(201).json({ message: 'Thêm sản phẩm thành công', productId: result.insertId });
+  const { name, price, description } = req.body;
+  ProductModel.create(name, price, description, (err, result) => {
+    if (err) {
+      console.error('Lỗi khi thêm sản phẩm:', err);
+      return res.status(500).json({ error: 'Thêm sản phẩm thất bại' });
+    }
+    res.status(201).json({
+      message: 'Thêm sản phẩm thành công',
+      productId: result.insertId
+    });
   });
 };
 
+
 exports.update = (req, res) => {
-  const id = req.params.id;
+  const id = req.body.id;
   ProductModel.update(id, req.body, (err) => {
     if (err) return res.status(500).json({ error: 'Cập nhật thất bại' });
     res.json({ message: 'Cập nhật thành công', id });
@@ -23,7 +31,7 @@ exports.update = (req, res) => {
 };
 
 exports.delete = (req, res) => {
-  const id = req.params.id;
+  const id = req.body.id;
   ProductModel.delete(id, (err) => {
     if (err) return res.status(500).json({ error: 'Xóa thất bại' });
     res.json({ message: 'Đã xóa thành công' });

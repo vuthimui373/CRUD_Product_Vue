@@ -21,9 +21,6 @@ db.connect((err) => {
   console.log('Đã kết nối MySQL!');
 
 });
-app.listen(3000, () => {
-  console.log(`Server is running at http://localhost:${port}`);
-});
 module.exports = db;
                                            
 app.use(express.json());
