@@ -5,11 +5,16 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "lint": "eslint . --ext .js,.mjs,.vue"
+    "lint": "eslint . --ext .js,.mjs,.vue",
+    "server": "cd ../products-api && node server.js",
+    "dev": "concurrently \"npm run server\" \"npm run serve\"",
+    "start": "npm run dev"
   },
   "dependencies": {
     "axios": "^1.11.0",
     "core-js": "^3.8.3",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
     "vue": "^3.2.13",
     "vue-router": "^4.5.1"
   },
@@ -19,28 +24,9 @@
     "@vue/cli-plugin-eslint": "~5.0.0",
     "@vue/cli-service": "~5.0.0",
     "@vue/eslint-config-standard": "^9.0.1",
+    "concurrently": "^9.2.0",
     "eslint": "^9.32.0",
     "eslint-plugin-vue": "^9.28.0"
-  },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/vue3-essential",
-      "eslint:recommended"
-    ],
-    "parserOptions": {
-      "parser": "@babel/eslint-parser"
-    },
-    "rules": {},
-    "globals": {
-      "defineProps": "readonly",
-      "defineEmits": "readonly",
-      "defineExpose": "readonly",
-      "withDefaults": "readonly"
-    }
   },
   "browserslist": [
     "> 1%",

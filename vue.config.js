@@ -7,5 +7,6 @@ module.exports = {
         pathRewrite: { '^/api': '' }
       }
     }
-  }
+  },
+  lintOnSave: false
 }
